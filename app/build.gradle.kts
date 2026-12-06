@@ -8,6 +8,9 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val rootVersionName: String by rootProject.extra
+val rootVersionCode: Int by rootProject.extra
+
 android {
     compileSdk = 37
 
@@ -15,8 +18,8 @@ android {
         applicationId = "com.bnyro.translate"
         minSdk = 23
         targetSdk = 36
-        versionCode = 57
-        versionName = "20.0"
+        versionCode = rootVersionCode
+        versionName = rootVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

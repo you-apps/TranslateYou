@@ -1,5 +1,8 @@
-group = "io.github.you-apps"
-version = "1.1"
+val rootGroupName: String by rootProject.extra
+val rootVersionName: String by rootProject.extra
+
+group = rootGroupName
+version = rootVersionName
 
 plugins {
     id("java-library")

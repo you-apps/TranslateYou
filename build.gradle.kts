@@ -1,3 +1,8 @@
+val rootGroupName by extra { "io.github.you-apps" }
+
+val rootVersionName by extra { "20.0" }
+val rootVersionCode by extra { 57 } // only required by Android app, not by library
+
 buildscript {
     val compose_version by extra("1.11.4")
 }// Top-level build file where you can add configuration options common to all sub-projects/modules.
