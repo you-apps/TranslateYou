@@ -32,23 +32,25 @@ class OneRingEngine(settingsProvider: EngineSettingsProvider) :
     override val urlModifiable = true
     override val defaultUrl = "https://your.instance.domain"
     override val supportedModels = listOf(
-        "no_translate2",
-        "no_translate",
-        "fb_nllb_ctranslate2",
-        "bloomz",
-        "vsegpt_chat",
-        "fb_nllb_translate",
-        "opus_mt",
         "google_translate",
         "deepl",
         "deepl_translate",
-        "use_mid_lang",
         "fb_mbart50",
-        "openai_chat",
-        "libre_translate",
         "koboldapi_translate",
+        "openai_chat",
+        "t5_mt",
+        "multi_sources",
+        "gemini_chat",
+        "bloomz",
+        "opus_mt",
         "lingvanex",
-        "multi_sources"
+        "no_translate",
+        "fb_nllb_translate",
+        "libre_translate",
+        "use_mid_lang",
+        "no_translate2",
+        "vsegpt_chat",
+        "fb_nllb_ctranslate2"
     )
 
     private lateinit var api: OneRing
