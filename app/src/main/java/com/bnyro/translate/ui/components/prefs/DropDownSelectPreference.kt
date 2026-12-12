@@ -17,8 +17,11 @@
 
 package com.bnyro.translate.ui.components.prefs
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
@@ -28,12 +31,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
 import com.bnyro.translate.util.Preferences
 
 @Composable
 fun DropDownSelectPreference(
     preferenceKey: String,
-    title: String,
+    preview: @Composable (selected: String) -> Unit,
     onSelect: (String) -> Unit,
     items: List<String>,
 ) {
@@ -48,8 +53,12 @@ fun DropDownSelectPreference(
     Box(
         modifier = Modifier.fillMaxWidth()
     ) {
-        PreferenceItem(title = title, summary = selected) {
-            showDropDown = true
+        Box(modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .clickable { showDropDown = true }
+            .padding(vertical = 5.dp)
+        ) {
+            preview.invoke(selected)
         }
 
         DropdownMenu(

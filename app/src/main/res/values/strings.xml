@@ -56,6 +56,7 @@
     <string name="nothing_here">Nothing here.</string>
     <string name="use_free_api">Use free API</string>
     <string name="use_free_api_summary">Use the free instead of the paid Pro API.</string>
+    <string name="translate_with">Translate with</string>
     <!-- About -->
     <string name="github" translatable="false">GitHub</string>
     <string name="author">Author</string>
