@@ -18,7 +18,6 @@
 package net.youapps.translation_engines.la
 
 import net.youapps.translation_engines.la.obj.LaraTranslateRequest
-import kotlin.text.get
 import net.youapps.translation_engines.ApiKeyState
 import net.youapps.translation_engines.EngineSettingsProvider
 import net.youapps.translation_engines.Language
@@ -33,24 +32,15 @@ class LaEngine(settingsProvider: EngineSettingsProvider) : TranslationEngine(set
     override val apiKeyState = ApiKeyState.DISABLED
 
     private lateinit var api: LaraTranslate
-    private val langRegex = Regex("""<li>(?<name>.*?) - `(?<code>.*?)`</li>""")
 
     override fun createOrRecreate() = apply {
         api = RetrofitHelper.createApi(this)
     }
 
     override suspend fun getLanguages(): List<Language> {
-        val languagesHtml = api.getLanguages(LANGUAGES_LIST_URL)
-            .data.content.body
-
-        return langRegex.findAll(languagesHtml).map {
-            Language(
-                code = it.groups["code"]!!.value.substringBefore("-"), // remove country info
-                name = it.groups["name"]!!.value.substringBefore("(").trim()
-            )
+        return api.getLanguages().languages.map {
+            Language(code = it.key, name = it.value)
         }
-            .toList()
-            .distinct()
     }
 
     override suspend fun translate(query: String, source: String?, target: String): Translation {
@@ -64,10 +54,5 @@ class LaEngine(settingsProvider: EngineSettingsProvider) : TranslationEngine(set
             translatedText = translation.content.translation,
             detectedLanguage = translation.content.sourceLanguage
         )
-    }
-
-    companion object {
-        private const val LANGUAGES_LIST_URL =
-            "https://developers.laratranslate.com/lara/api-next/v2/versions/1.5/guides/supported-languages"
     }
 }

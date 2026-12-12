@@ -21,5 +21,5 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class LaraLanguagesResponse(
-    val data: LaraLanguagesData
+    val languages: Map<String, String>
 )

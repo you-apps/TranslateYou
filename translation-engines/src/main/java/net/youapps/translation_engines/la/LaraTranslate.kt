@@ -29,6 +29,6 @@ interface LaraTranslate {
     @POST("translate")
     suspend fun translate(@Body body: LaraTranslateRequest): LaraTranslateResponse
 
-    @GET
-    suspend fun getLanguages(@Url url: String): LaraLanguagesResponse
+    @GET("https://laratranslate.com/locales/en/common.json")
+    suspend fun getLanguages(): LaraLanguagesResponse
 }
