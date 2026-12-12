@@ -26,7 +26,7 @@ interface OneRing {
      suspend fun translate(
          @Query("text") text: String,
          @Query("from_lang") from: String,
-         @Query("to") to: String,
+         @Query("to_lang") to: String,
          @Query("translator_plugin") plugin: String,
          @Query("api_key") apiKey: String?
      ): OneRingResponse
