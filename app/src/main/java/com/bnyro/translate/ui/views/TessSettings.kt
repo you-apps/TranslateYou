@@ -62,7 +62,6 @@ import com.bnyro.translate.ui.models.TessModel
 import com.bnyro.translate.util.Preferences
 import com.bnyro.translate.util.TessHelper
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TessSettings(
     onDismissRequest: () -> Unit
@@ -72,10 +71,6 @@ fun TessSettings(
 
     var query by remember {
         mutableStateOf("")
-    }
-
-    var selectedLanguage by remember {
-        mutableStateOf(Preferences.get(Preferences.tessLanguageKey, ""))
     }
 
     LaunchedEffect(Unit) {
@@ -105,10 +100,6 @@ fun TessSettings(
     fun refreshLanguages() {
         // Refresh the downloaded languages every time a download finishes
         tessModel.refreshDownloadedLanguages(context)
-        if (tessModel.downloadedLanguages.size == 1) {
-            selectedLanguage = tessModel.downloadedLanguages.first()
-            Preferences.put(Preferences.tessLanguageKey, selectedLanguage)
-        }
     }
 
     FullscreenDialog(
@@ -151,8 +142,6 @@ fun TessSettings(
                         TessSettingsRow(
                             packName = "$it${TessHelper.DATA_FILE_SUFFIX}",
                             size = null,
-                            isSelected = selectedLanguage == it,
-                            onSelect = { selectedLanguage = it }
                         ) {
                             StyledIconButton(imageVector = Icons.Default.Delete) {
                                 if (TessHelper.deleteLanguage(context, it)) {
@@ -181,8 +170,7 @@ fun TessSettings(
                     items(filteredAvailableLanguages) {
                         TessSettingsRow(
                             packName = it.path,
-                            size = it.size,
-                            isSelected = false // only downloaded languages can be selected
+                            size = it.size
                         ) {
                             when (val downloadProgress = tessModel.downloadProgress[it]) {
                                 null -> { // no download in progress

@@ -35,7 +35,6 @@ object Preferences {
     const val showAdditionalInfo = "showAdditionalInfoKey"
     const val appLanguageKey = "appLanguage"
     const val charCounterLimitKey = "charCountLimit"
-    const val tessLanguageKey = "tessLanguage"
 
     const val themeModeKey = "themeModeKey"
     const val accentColorKey = "accentColor"

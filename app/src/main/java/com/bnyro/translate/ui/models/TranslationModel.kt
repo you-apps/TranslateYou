@@ -339,7 +339,7 @@ class TranslationModel : ViewModel() {
 
         withContext(Dispatchers.IO) {
             // in the beginning, only show the detected texts and not its translation
-            annotatedBitmap = TessHelper.getText(context, image)?.let { (text, components) ->
+            annotatedBitmap = TessHelper.getText(context, image, sourceLanguage.code)?.let { (text, components) ->
                 AnnotatedBitmap(
                     image = image,
                     components = components,

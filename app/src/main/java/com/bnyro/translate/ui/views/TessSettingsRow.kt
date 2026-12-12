@@ -38,23 +38,15 @@ import com.bnyro.translate.util.TessHelper
 fun TessSettingsRow(
     packName: String,
     size: Long?,
-    isSelected: Boolean,
-    onSelect: () -> Unit = {},
     actions: @Composable () -> Unit
 ) {
-    val langName = packName.replace(TessHelper.DATA_FILE_SUFFIX, "")
-
     Card(
         shape = RoundedCornerShape(30.dp),
         modifier = Modifier
             .fillMaxWidth()
             .clip(
                 RoundedCornerShape(30.dp)
-            )
-            .clickable {
-                Preferences.put(Preferences.tessLanguageKey, langName)
-                onSelect()
-            },
+            ),
         colors = CardDefaults.cardColors(
             containerColor = Color.Transparent
         )
@@ -64,9 +56,7 @@ fun TessSettingsRow(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = if (isSelected) "$packName  ✓"
-                else if (size != null) "$packName (${size.formatBytes()})"
-                else packName,
+                text = if (size != null) "$packName (${size.formatBytes()})" else packName,
                 modifier = Modifier
                     .padding(15.dp)
                     .weight(1f)

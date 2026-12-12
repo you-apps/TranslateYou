@@ -20,6 +20,7 @@ package com.bnyro.translate.util
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Rect
+import android.os.Build
 import android.util.Log
 import com.bnyro.translate.R
 import com.bnyro.translate.RetrofitHelper
@@ -27,6 +28,8 @@ import com.bnyro.translate.ext.toastFromMainThread
 import com.bnyro.translate.obj.TessLanguage
 import com.googlecode.tesseract.android.TessBaseAPI
 import java.io.File
+import java.util.*
+
 
 object TessHelper {
     private const val githubApiUrl = "https://api.github.com"
@@ -52,14 +55,20 @@ object TessHelper {
         }
     }
 
-    fun getText(context: Context, bitmap: Bitmap): Pair<String, Map<Rect, String>>? {
+    fun getText(context: Context, bitmap: Bitmap, languageCode: String): Pair<String, Map<Rect, String>>? {
         val tess = TessBaseAPI()
         val rootDir = getRootDir(context)
-        val language = Preferences.get(Preferences.tessLanguageKey, "eng")
+
+        val threeLetterCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+            Locale.of(languageCode)
+        } else {
+            @Suppress("DEPRECATION")
+            Locale(languageCode)
+        }.isO3Language
 
         try {
-            if (!tess.init(rootDir.absolutePath, language)) {
-                context.toastFromMainThread(R.string.select_language)
+            if (!tess.init(rootDir.absolutePath, threeLetterCode)) {
+                context.toastFromMainThread(R.string.language_pack_missing)
                 return null
             }
             tess.setImage(bitmap)

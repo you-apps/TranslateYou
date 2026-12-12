@@ -98,4 +98,5 @@
     <string name="select_language">Please select a language for the text recognition of images in the settings.</string>
     <string name="select_theme">Select Theme</string>
     <string name="invalid_selection_area">Invalid selection area!</string>
+    <string name="language_pack_missing">Language pack for "%1$s" not downloaded. You can download it in the settings.</string>
 </resources>
