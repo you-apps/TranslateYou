@@ -69,13 +69,13 @@ fun SwitchPreference(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(0.dp, 5.dp)
             .clickable(
                 indicationSource,
                 null
             ) {
                 onCheckedChange(!checked)
-            },
+            }
+            .padding(0.dp, 5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         PreferenceItem(
