@@ -36,12 +36,11 @@ fun PreferenceItem(
     title: String,
     summary: String,
     modifier: Modifier = Modifier,
-    onClick: () -> Unit = {}
+    onClick: (() -> Unit)? = null
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-
-    Row(
-        modifier = modifier
+    val rowModifier = if (onClick != null) {
+        modifier
             .fillMaxWidth()
             .clickable(
                 interactionSource = interactionSource,
@@ -49,7 +48,11 @@ fun PreferenceItem(
             ) {
                 onClick.invoke()
             }
-    ) {
+    } else {
+        modifier.fillMaxWidth()
+    }
+
+    Row(modifier = rowModifier) {
         Column {
             Text(title)
             Spacer(Modifier.height(4.dp))
